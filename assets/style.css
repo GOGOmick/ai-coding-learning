@@ -1,0 +1,32 @@
+:root{--ink:#22211e;--soft:#67635b;--line:#ddd8cc;--paper:#fffef9;--client:#1f6391;--server:#99501a;--db:#39703f;--bad:#a32d2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:2.2rem;line-height:1.2;font-weight:400;margin:.2em 0}
+h2{font-size:1.45rem;font-weight:400;font-style:italic;margin:2.2em 0 .5em}
+.lede,.note,figcaption{color:var(--soft)}
+.note{font-size:.88rem;border-left:2px solid var(--line);padding-left:14px}
+a{color:var(--client)}
+code,pre{font-family:Consolas,Menlo,monospace;font-size:.84em}
+code{background:#f3f0e6;padding:.1em .3em;border-radius:3px;overflow-wrap:anywhere}
+pre{background:#f3f0e6;padding:14px 16px;overflow-x:auto;border-radius:4px;line-height:1.5}
+pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+li{margin:.4em 0}
+.client{color:var(--client)}.server{color:var(--server)}.db{color:var(--db)}
+.client,.server,.db{font-weight:bold}
+figure{margin:1.6em 0}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.flow>div{border:1px solid currentColor;border-radius:4px;padding:14px 8px}
+.flow small{display:block;color:var(--soft);font-weight:normal}
+.quiz fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}
+.quiz legend{float:left;width:100%;padding:0;margin-bottom:10px}
+.quiz .options{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.quiz button{font:inherit;font-size:.92rem;color:var(--ink);background:#fff;border:1px solid #aaa498;border-radius:4px;padding:6px 14px;cursor:pointer}
+.quiz button:hover,.quiz button:focus-visible{border-color:var(--ink);outline:1px solid var(--ink)}
+.quiz button.right{border-color:var(--db);background:#e7f2e6}
+.quiz button.wrong{border-color:var(--bad);background:#f9e8e6}
+.quiz .feedback{margin:.6em 0 0;font-size:.92rem;min-height:1.6em}
+@media(max-width:560px){.flow{grid-template-columns:1fr}.flow span{transform:rotate(90deg)}}
+@media print{body{font-size:11pt;background:#fff}main{padding:0;max-width:none}h2,tr,figure{break-inside:avoid}}

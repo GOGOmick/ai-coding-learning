@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 1: Follow one search</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<p class="lede">Lesson 1 · made for one 20–30 minute session</p>
+<h1>Follow one search through a real app</h1>
+<p>By the end you will have run the app, changed it, and learned the three places a change can belong. That is the first thing you need when telling an AI what to build.</p>
+
+<h2>The three parts</h2>
+<p>Imagine a restaurant. You order at a table, the kitchen prepares the dish, and the pantry holds the ingredients. You never walk into the pantry yourself.</p>
+<figure><div class="flow">
+<div class="client">Client<small>your browser</small><small>the table</small></div><span>⇄</span>
+<div class="server">Server<small>the running program</small><small>the kitchen</small></div><span>⇄</span>
+<div class="db">Database<small>saved information</small><small>the pantry</small></div>
+</div></figure>
+<p>The client sends a <b>request</b>. The server works out the answer, often by asking the database, and sends back a <b>response</b>. MDN explains <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">clients and servers</a> with a house and a shop.</p>
+
+<h2>1. Start the server</h2>
+<p>Open PowerShell, and run these one at a time:</p>
+<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
+npm run dev</code></pre>
+<p>You should see a line with <code>http://localhost:5173</code>. If it shows a different number, use that one. Leave this window open: <b>it is your server</b>. <code>localhost</code> means “this computer”, so here the client and server are two programs on the same machine.</p>
+<p class="note">If PowerShell says that running scripts is disabled, type <code>npm.cmd run dev</code> instead. For any other error, paste it to me.</p>
+
+<h2>2. Make a request</h2>
+<ol>
+<li>Open <a href="http://localhost:5173/courses">localhost:5173/courses</a>. You should see two courses.</li>
+<li>Type <code>node</code> in the search box and press Search. One course should remain.</li>
+<li>Look at the address bar. It now contains <code>q=node</code>. That is your search, written into the request.</li>
+<li>Search for <code>zebra</code>. What does the app say?</li>
+</ol>
+
+<h2>3. See who did the work</h2>
+<p>These are shortened pieces of the real code. Don't try to understand every symbol. Just find the word that matches the explanation.</p>
+<p><span class="server">Server:</span> the <b>loader</b> in <code>app/routes/courses.tsx</code>, line 26, reads your search and asks for matching courses.</p>
+<pre><code>const search = url.searchParams.get("q");
+const courses = buildCourseQuery(search, …);</code></pre>
+<p><span class="server">Server, asking the</span> <span class="db">database:</span> <code>app/services/courseService.ts</code>, line 69, looks for your word in each title or description.</p>
+<pre><code>or(like(courses.title, term), like(courses.description, term))</code></pre>
+<p><span class="client">Client:</span> further down <code>courses.tsx</code>, line 204, each matching course's title is placed on the screen.</p>
+<pre><code>{course.title}</code></pre>
+<p>So one file, <code>courses.tsx</code>, holds both server and client code. React Router <a href="https://reactrouter.com/start/framework/data-loading">removes the loader from the code sent to the browser</a>, so the browser never gets it.</p>
+<p class="note">A detail for later: on a first visit, the server also prepares a ready-made version of the page. The simple map above still works for deciding where a change belongs.</p>
+
+<h2>4. Prove it</h2>
+<p><b>Predict first:</b> if you stop the server, what will happen when you refresh the page?</p>
+<ol>
+<li>In the PowerShell window, press <kbd>Ctrl</kbd>+<kbd>C</kbd>. If it asks to terminate, type <code>Y</code> and press Enter.</li>
+<li>Refresh the browser page.</li>
+<li>Run <code>npm run dev</code> again, then refresh once more.</li>
+</ol>
+<details><summary>Check your prediction</summary><p>The browser can't connect, because nobody is there to answer. After the restart, the courses are back. They were never lost: they live in the database file, not in the running server.</p></details>
+
+<h2>5. Change something</h2>
+<ol>
+<li>Open <code>app\routes\courses.tsx</code> from the course folder in VS Code or Notepad.</li>
+<li>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> and find <code>Find courses to expand your skills</code>.</li>
+<li>Replace only those words with your own sentence. Save.</li>
+<li>Look at the courses page. If it hasn't changed, refresh.</li>
+</ol>
+<p>You just changed a real app. To undo it, put the original words back and save.</p>
+
+<h2>6. Where does the change belong?</h2>
+<p>Try these from memory. For each request, pick the <b>main</b> place it needs to change.</p>
+<div class="quiz" id="where"></div>
+
+<h2>Say it in your own words</h2>
+<p>Without scrolling up, tell me in the chat: <b>what happens between pressing Search and seeing the results?</b> Two or three sentences is plenty, and mistakes are useful. Your answer decides what we do next.</p>
+
+<h2>Keep going</h2>
+<p><b>Best next read:</b> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">How the web works</a> on MDN. Read only “Clients and servers” for now.</p>
+<p><b>Keep nearby:</b> <a href="../reference/glossary.html">Glossary and app map</a>.</p>
+<p class="note">I'm your teacher, so ask me about anything unclear, including error messages and single words.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+<script>
+const parts = ["Client", "Server", "Database"];
+makeQuiz("where", [
+ {q:"“Make the Search button green.”",options:parts,answer:0,why:"It only affects what you see."},
+ {q:"“Remember a phone number for each user.” There is nowhere to store one yet.",options:parts,answer:2,why:"It needs a new place to keep information. The page and server would then need smaller changes to use it."},
+ {q:"“When I search, also match the instructor's name.” Names are already stored.",options:parts,answer:1,why:"The information exists and the search box stays the same. The search rule changes, in courseService.ts."},
+ {q:"“Only administrators may delete a course.” Where must this be enforced?",options:parts,answer:1,why:"Hiding a button isn't enough, because requests can be sent without it. The server has to check."},
+ {q:"“Move the price above the course title.”",options:parts,answer:0,why:"The same information appears in a different position."}
+]);
+</script></body></html>

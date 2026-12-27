@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glossary and app map</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<h1>Glossary and app map</h1>
+<p class="lede">Terms used in the lessons, in plain words. It grows as you learn.</p>
+<h2>Where things live in the course repo</h2>
+<table>
+<tr><th>If you want to change…</th><th>Look in</th><th>Part</th></tr>
+<tr><td>Words, layout, buttons</td><td>the page component in <code>app/routes/</code>, or <code>app/components/</code></td><td class="client">Client</td></tr>
+<tr><td>What data a page receives</td><td>the <code>loader</code> in <code>app/routes/</code></td><td class="server">Server</td></tr>
+<tr><td>Rules and searches</td><td><code>app/services/</code></td><td class="server">Server</td></tr>
+<tr><td>What kinds of information can be stored</td><td><code>app/db/schema.ts</code></td><td class="db">Database</td></tr>
+<tr><td>Which address opens which page</td><td><code>app/routes.ts</code></td><td>Routing</td></tr>
+</table>
+<h2>Terms</h2>
+<table>
+<tr><th>Client</th><td>The program that asks. Here, your web browser.</td></tr>
+<tr><th>Server</th><td>The program that waits for requests and answers them. Here, what <code>npm run dev</code> starts.</td></tr>
+<tr><th>Database</th><td>Where information is kept so it survives a restart. Here, <code>data.db</code>.</td></tr>
+<tr><th>Request / response</th><td>The question the client sends, and the answer the server returns.</td></tr>
+<tr><th>Route</th><td>A match between a web address and the code that handles it.</td></tr>
+<tr><th>Loader</th><td>A function that runs on the server and gathers the data a page needs.</td></tr>
+<tr><th>Component</th><td>A piece of the screen, written with React.</td></tr>
+<tr><th>Schema</th><td>The description of what a database can store.</td></tr>
+<tr><th>TypeScript</th><td>JavaScript with added checks that catch some mistakes before the code runs.</td></tr>
+<tr><th>localhost</th><td>An address meaning “this computer”.</td></tr>
+<tr><th>Terminal</th><td>A window where you type commands. On Windows, PowerShell is one.</td></tr>
+</table>
+<p class="note">Used in <a href="../lessons/0001-follow-one-search.html">Lesson 1: Follow one search</a>.</p>
+</main></body></html>

@@ -1,0 +1,8 @@
+# Publish only what is listed here
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/lessons/
+!/reference/
+!/assets/
