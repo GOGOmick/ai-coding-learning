@@ -16,8 +16,8 @@
 
 <h2>1. Start the server</h2>
 <p>Open <b>PowerShell</b>, a Windows app where you type commands instead of clicking. You can find it in the Start menu. Type these one at a time, pressing Enter after each. The first goes to the course folder, and the second starts the app.</p>
-<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
-npm run dev</code></pre>
+<pre class="copy"><code>cd ~\Desktop\GitHub\ai-coding-crash-course</code></pre>
+<pre class="copy"><code>npm run dev</code></pre>
 <p>You should see a line with <code>http://localhost:5173</code>. If it shows a different number, use that one. Leave this window open: <b>it is your server</b>. <code>localhost</code> means “this computer”, so here the client and server are two programs on the same machine.</p>
 <p class="note">If PowerShell says that running scripts is disabled, type <code>npm.cmd run dev</code> instead. For any other error, paste it to me.</p>
 
@@ -73,6 +73,7 @@ const courses = buildCourseQuery(search, …);</code></pre>
 <p class="note">I'm your teacher, so ask me about anything unclear, including error messages and single words.</p>
 </main>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/copy.js"></script>
 <script>
 const parts = ["Client", "Server", "Database"];
 makeQuiz("where", [

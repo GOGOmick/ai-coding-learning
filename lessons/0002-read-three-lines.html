@@ -42,8 +42,8 @@
 
 <h2>Try it on the real app</h2>
 <p><b>Start the app.</b> Open <b>PowerShell</b> from the Start menu. It is the app where you type commands. Enter these one at a time:</p>
-<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
-npm run dev</code></pre>
+<pre class="copy"><code>cd ~\Desktop\GitHub\ai-coding-crash-course</code></pre>
+<pre class="copy"><code>npm run dev</code></pre>
 <p>The first line goes to the course folder. The second starts the app. Wait until you see <code>http://localhost:5173</code>, and <b>leave this window open</b>: closing it stops the app.</p>
 <p class="note">If PowerShell says that running scripts is disabled, type <code>npm.cmd run dev</code> instead. If you see a number other than 5173, the app may already be running in another window. Use that one, or use the new number in the links below.</p>
 <p>Now open <a href="http://localhost:5173/courses">localhost:5173/courses</a>. Then open <code>app\lib\utils.ts</code> in VS Code, the code editor.</p>
@@ -68,6 +68,7 @@ npm run dev</code></pre>
 <p class="note">I'm your teacher, so ask me about any symbol or word that stops you.</p>
 </main>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/copy.js"></script>
 <script>
 const line1 = "1  export function formatPrice(cents: number | null | undefined): string {\n";
 const line2 = "2    if (!cents) return \"Free\";\n";

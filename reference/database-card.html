@@ -5,8 +5,8 @@
 <p class="lede">How to look at what the course app has really stored.</p>
 <h2>Look without touching</h2>
 <p>In PowerShell, the window where you type commands:</p>
-<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
-sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
+<pre class="copy"><code>cd ~\Desktop\GitHub\ai-coding-crash-course</code></pre>
+<pre class="copy"><code>sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
 <p>Always keep <code>-readonly</code>. It refuses any change.</p>
 <h2>How to read a query</h2>
 <table>
@@ -29,4 +29,5 @@ sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pr
 <li><b>Stored value wrong?</b> Look at how it was saved.</li>
 </ol>
 <p class="note">Used in <a href="../lessons/0003-look-inside-the-database.html">Lesson 3</a>. See also the <a href="glossary.html">Glossary and app map</a> and the <a href="reading-code.html">Code reading card</a>.</p>
-</main></body></html>
+</main>
+<script src="../assets/copy.js"></script></body></html>

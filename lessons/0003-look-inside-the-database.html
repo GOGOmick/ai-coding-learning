@@ -30,14 +30,14 @@
 <p class="note">You don't need the words in that second title. In case you wonder: Node.js runs JavaScript outside a browser, an API (application programming interface) is a way for programs to talk to each other, and REST is a common style of API. Below, I call it “the Node.js course”.</p>
 
 <h2>1. Look at the real table</h2>
-<p><b>Start the app.</b> Open <b>PowerShell</b> from the Start menu. It is the app where you type commands. Enter these one at a time:</p>
-<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
-npm run dev</code></pre>
+<p><b>Start the app.</b> Open <b>PowerShell</b> from the Start menu. It is the app where you type commands. Enter these one at a time. To save typing, press <b>Copy</b>, click in the PowerShell window, press <kbd>Ctrl</kbd>+<kbd>V</kbd>, then Enter:</p>
+<pre class="copy"><code>cd ~\Desktop\GitHub\ai-coding-crash-course</code></pre>
+<pre class="copy"><code>npm run dev</code></pre>
 <p>The first line goes to the course folder. The second starts the app. Wait until you see <code>http://localhost:5173</code>, and <b>leave this window open</b>: closing it stops the app.</p>
 <p class="note">If PowerShell says that running scripts is disabled, type <code>npm.cmd run dev</code> instead. If you see a number other than 5173, the app may already be running in another window. Use that one, or use the new number in the links below.</p>
 <p><b>Look at the table.</b> Open a <b>second</b> PowerShell window, because the first is busy running the app. Enter these one at a time:</p>
-<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
-sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
+<pre class="copy"><code>cd ~\Desktop\GitHub\ai-coding-crash-course</code></pre>
+<pre class="copy"><code>sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
 <p>You should see two courses, with <b>4999</b> and <b>5999</b> in the price column. That is the stored information itself, with no web page in between.</p>
 <table>
 <tr><td><code>sqlite3</code></td><td>A small program for looking inside a SQLite database. <b>SQLite</b> is the kind of database this app uses. It <a href="https://www.sqlite.org/about.html">keeps everything in one file</a>.</td></tr>
@@ -51,7 +51,7 @@ sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pr
 
 <h2>2. Follow a link between tables</h2>
 <p>The table above gives the Node.js course <code>instructor_id</code> <b>3</b>, not a name. That 3 points to a row in another table, <code>users</code>. <b>Who teaches the course?</b> Find out:</p>
-<pre><code>sqlite3 -readonly -box data.db "select id, name, role from users"</code></pre>
+<pre class="copy"><code>sqlite3 -readonly -box data.db "select id, name, role from users"</code></pre>
 <details><summary>Check</summary><p><b>Marcus Johnson</b>, the row with id 3. His name is stored once, in <code>users</code>. If he changed it, every course pointing to 3 would show the new name.</p></details>
 
 <h2>3. Change a price and watch it arrive</h2>
@@ -66,12 +66,12 @@ sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pr
 <li>Replace the price with <code>75.50</code> and press Enter. A message should say “Price updated.”</li>
 <li>Go to your second PowerShell window and ask again. Pressing the up arrow key brings back earlier commands.</li>
 </ol>
-<pre><code>sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
+<pre class="copy"><code>sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
 <details><summary>Check</summary><p><b>7550</b>. The browser sent 75.50. The server multiplied it by 100 and saved whole cents. To show the price, <code>formatPrice</code> from lesson 2 divides by 100 again.</p></details>
 
 <h2>4. What about people who already paid?</h2>
 <p>Another table, <code>purchases</code>, has a row for each past purchase. <b>Predict first:</b> now that the course costs $75.50, did the old purchases change too?</p>
-<pre><code>sqlite3 -readonly -box data.db "select id, course_id, price_paid from purchases"</code></pre>
+<pre class="copy"><code>sqlite3 -readonly -box data.db "select id, course_id, price_paid from purchases"</code></pre>
 <details><summary>Check</summary><p><b>No.</b> Look at the rows where <code>course_id</code> is 2. Purchase 2 still says 5999. The app copies the price at the moment of buying, because what someone paid is history and should not change. (Purchase 6 says 29995, which is exactly five times 5999.)</p></details>
 
 <h2>5. Put it back</h2>
@@ -83,7 +83,7 @@ sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pr
 
 <h2>Use it with Claude</h2>
 <p>When a page shows something wrong, a request like this gets you evidence before anyone changes code:</p>
-<pre><code>The price on the courses page looks wrong.
+<pre class="copy"><code>The price on the courses page looks wrong.
 Before changing anything, show me the stored
 price for that course, using a read-only query.
 Then tell me whether the problem is in
@@ -98,6 +98,7 @@ saving the price or in showing it.</code></pre>
 <p class="note">I'm your teacher, so ask me about any word, command or result that stops you.</p>
 </main>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/copy.js"></script>
 <script>
 const saveNow = "1  const priceCents = Math.round(priceDollars * 100);\n2  updateCoursePrice(courseId, priceCents);";
 const saveAi = "1  const priceCents = Math.round(priceDollars);\n2  updateCoursePrice(courseId, priceCents);";

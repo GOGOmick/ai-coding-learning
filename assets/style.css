@@ -32,3 +32,9 @@ figure{margin:1.6em 0}
 .quiz .feedback{margin:.6em 0 0;font-size:.92rem;min-height:1.6em}
 @media(max-width:560px){.flow{grid-template-columns:1fr}.flow span{transform:rotate(90deg)}}
 @media print{body{font-size:11pt;background:#fff}main{padding:0;max-width:none}h2,tr,figure{break-inside:avoid}}
+
+.copy-box{display:flex;align-items:stretch;gap:8px;margin:10px 0}
+.copy-box pre{flex:1;min-width:0;margin:0}
+.copy-box button{flex:none;min-width:84px;min-height:44px;font:inherit;font-size:.88rem;color:var(--ink);background:#fff;border:1px solid #aaa498;border-radius:4px;cursor:pointer}
+.copy-box button:hover,.copy-box button:focus-visible{border-color:var(--ink);outline:1px solid var(--ink)}
+@media print{.copy-box button{display:none}}
