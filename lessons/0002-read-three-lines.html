@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2: Read three lines of code</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<p class="lede">Lesson 2 · made for one 20–30 minute session</p>
+<h1>Read three lines of real code</h1>
+<p>By the end you will be able to read one small piece of this app, predict what it does, and catch a mistake in a change an AI suggests.</p>
+
+<h2>Warm up from memory</h2>
+<p>Which part of the app is your browser, which part holds the rules, and which part keeps information after a restart?</p>
+<details><summary>Check</summary><p>Client, server, database. If one was fuzzy, look back at <a href="0001-follow-one-search.html">lesson 1</a>.</p></details>
+
+<h2>A small mystery</h2>
+<p>On the courses page, one course costs <b>$59.99</b>. But the database stores <b>5999</b>. Something in between turns one into the other. It is this:</p>
+<pre><code>export function formatPrice(cents: number | null | undefined): string {
+  if (!cents) return "Free";
+  return `$${(cents / 100).toFixed(2)}`;
+}</code></pre>
+<p>It lives in <code>app/lib/utils.ts</code>, lines 12 to 15. It looks dense, so we'll take it one line at a time.</p>
+
+<h2>Line 1: the label on the machine</h2>
+<p>A <b>function</b> is a small machine: something goes in, something comes out. MDN, the web reference site, describes it as code that <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions">does a single task</a>, which you can use whenever you need it.</p>
+<table>
+<tr><td><code>export</code></td><td>Other files may use this machine.</td></tr>
+<tr><td><code>function formatPrice</code></td><td>Its name is formatPrice.</td></tr>
+<tr><td><code>cents</code></td><td>The name we give to whatever goes in.</td></tr>
+<tr><td><code>: number | null | undefined</code></td><td>What may go in: a number, <b>or</b> nothing. The <code>|</code> means “or”. <code>null</code> and <code>undefined</code> are two ways of saying “no value”.</td></tr>
+<tr><td><code>: string</code></td><td>What comes out: a <b>string</b>, which means a piece of text.</td></tr>
+</table>
+<p>The parts after the colons are called <b>types</b>. They say what kind of value is allowed. They are the main thing <b>TypeScript</b>, the language of this app, adds to JavaScript, the language browsers run.</p>
+
+<h2>Line 2: the special case</h2>
+<pre><code>if (!cents) return "Free";</code></pre>
+<p><code>!</code> means “not”. Read it as: “If there are no cents, answer Free.” That covers both zero and no value. <code>return</code> means “give this answer and stop”.</p>
+
+<h2>Line 3: the normal case</h2>
+<pre><code>return `$${(cents / 100).toFixed(2)}`;</code></pre>
+<ol>
+<li><code>cents / 100</code> divides by 100: 5999 becomes 59.99.</li>
+<li><code>.toFixed(2)</code> writes it with exactly 2 digits after the point.</li>
+<li>The backticks <code>`…`</code> hold a piece of text. The first <code>$</code> is an ordinary dollar sign. <code>${…}</code> means “put the result here”.</li>
+</ol>
+
+<h2>Try it on the real app</h2>
+<p>Start the app as in lesson 1 and open <a href="http://localhost:5173/courses">localhost:5173/courses</a>. Then open <code>app\lib\utils.ts</code> in VS Code, the code editor.</p>
+<p><b>Experiment 1.</b> On line 14, change <code>toFixed(2)</code> to <code>toFixed(0)</code>. <b>Predict first:</b> what will $59.99 become? Save, then refresh.</p>
+<details><summary>Check</summary><p><b>$60</b>. No digits after the point, so it rounds. The other course changes from $49.99 to $50. You edited one line and every place using this machine changed. The stored 5999 did not change.</p></details>
+<p>Put the <code>2</code> back and save.</p>
+<p><b>Experiment 2.</b> On line 13, change <code>"Free"</code> to <code>0</code>, without quotes. Look for a red underline and rest your mouse on it.</p>
+<details><summary>Check</summary><p>It says <code>Type 'number' is not assignable to type 'string'</code>. In plain words: “You promised text would come out, but this is a number.” TypeScript spotted the broken promise before anyone used the page.</p></details>
+<p>Put <code>"Free"</code> back, with its quotes, and save.</p>
+
+<h2>Be the reviewer</h2>
+<p>Each question shows the code it is about. The numbers on the left are only labels, so we can talk about “line 2”. In the real file, these are lines 12 to 15. Work out each answer in your head, then choose.</p>
+<div class="quiz" id="review"></div>
+
+<h2>Say it in your own words</h2>
+<p>Suppose a page shows <b>$5999.00</b> for a course that should cost $59.99. Tell me in the chat: <b>what are two different things that could be wrong, and where would you look for each?</b></p>
+
+<h2>Keep going</h2>
+<p><b>Best next read:</b> <a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html">Everyday Types</a>, from the official TypeScript guide. Read only the short part about <code>string</code>, <code>number</code> and <code>boolean</code>.</p>
+<p><b>Keep nearby:</b> <a href="../reference/reading-code.html">Code reading card</a> and <a href="../reference/glossary.html">Glossary and app map</a>.</p>
+<p><b>Next:</b> <a href="0003-look-inside-the-database.html">Lesson 3: Look inside the database</a>.</p>
+<p class="note">I'm your teacher, so ask me about any symbol or word that stops you.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+<script>
+const line1 = "1  export function formatPrice(cents: number | null | undefined): string {\n";
+const line2 = "2    if (!cents) return \"Free\";\n";
+const line3 = "3    return `$${(cents / 100).toFixed(2)}`;\n";
+const aiLine3 = "3    return `$${cents.toFixed(2)}`;\n";
+const current = line1 + line2 + line3 + "4  }";
+const suggested = line1 + line2 + aiLine3 + "4  }";
+makeQuiz("review", [
+ {q:"The number 2500 goes into this function. What comes out?",code:[{label:"The code",text:current}],options:["$2500","$2.50","$25.00"],answer:2,why:"2500 divided by 100 is 25, written with 2 digits after the point."},
+ {q:"Now 0 goes in. What comes out?",code:[{label:"The code",text:current}],options:["$0.00","Free","Zero"],answer:1,why:"Line 2 treats zero as no cents, answers Free and stops. Line 3 never runs."},
+ {q:"An AI suggests changing line 3. What would happen to the prices?",code:[{label:"Now",text:current},{label:"The AI's suggestion (only line 3 is different)",text:suggested}],options:["100 times bigger","100 times smaller","Exactly the same"],answer:0,why:"The division by 100 is gone, so 5999 becomes $5999.00. TypeScript would not complain, because text still comes out. This is why you check the result, not just the red underlines."},
+ {q:"You want free courses to say “No charge”. Which line would you change?",code:[{label:"The code",text:current}],options:["Line 1","Line 3","Line 2"],answer:2,why:"Line 2 handles the free case."}
+]);
+</script></body></html>

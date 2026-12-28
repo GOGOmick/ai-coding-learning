@@ -1,5 +1,6 @@
 // Usage: <div class="quiz" id="x"></div> then
-// makeQuiz("x", [{ q, options: [..], answer: index, why }])
+// makeQuiz("x", [{ q, code: [{ label, text }], options: [..], answer: index, why }])
+// code is optional. Use it whenever a question refers to code, so nobody has to scroll.
 function makeQuiz(id, questions) {
   const root = document.getElementById(id);
   questions.forEach((item, n) => {
@@ -22,7 +23,18 @@ function makeQuiz(id, questions) {
       });
       options.append(button);
     });
-    set.append(legend, options, feedback);
+    set.append(legend);
+    (item.code || []).forEach(({ label, text }) => {
+      const caption = document.createElement("p");
+      caption.className = "code-label";
+      caption.textContent = label;
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = text;
+      pre.append(code);
+      set.append(caption, pre);
+    });
+    set.append(options, feedback);
     root.append(set);
   });
 }

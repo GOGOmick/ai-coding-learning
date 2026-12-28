@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database card</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<h1>Database card</h1>
+<p class="lede">How to look at what the course app has really stored.</p>
+<h2>Look without touching</h2>
+<p>In PowerShell, the window where you type commands:</p>
+<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
+sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
+<p>Always keep <code>-readonly</code>. It refuses any change.</p>
+<h2>How to read a query</h2>
+<table>
+<tr><th>You see</th><th>Read it as</th></tr>
+<tr><td><code>select id, price</code></td><td>Show me these columns</td></tr>
+<tr><td><code>from courses</code></td><td>from this table</td></tr>
+</table>
+<h2>Tables you have met</h2>
+<table>
+<tr><th>Table</th><th>One row is…</th><th>Useful columns</th></tr>
+<tr><td><code>courses</code></td><td>one course</td><td><code>id</code>, <code>title</code>, <code>instructor_id</code>, <code>price</code> (in cents)</td></tr>
+<tr><td><code>users</code></td><td>one person</td><td><code>id</code>, <code>name</code>, <code>role</code></td></tr>
+<tr><td><code>purchases</code></td><td>one past purchase</td><td><code>id</code>, <code>user_id</code>, <code>course_id</code>, <code>price_paid</code> (in cents)</td></tr>
+</table>
+<p>A column ending in <code>_id</code> points to a row in another table: <code>instructor_id</code> 3 means the row with id 3 in <code>users</code>.</p>
+<h2>When a page shows a wrong value</h2>
+<ol>
+<li>Look at the stored value first.</li>
+<li><b>Stored value right?</b> The mistake is in showing it.</li>
+<li><b>Stored value wrong?</b> Look at how it was saved.</li>
+</ol>
+<p class="note">Used in <a href="../lessons/0003-look-inside-the-database.html">Lesson 3</a>. See also the <a href="glossary.html">Glossary and app map</a> and the <a href="reading-code.html">Code reading card</a>.</p>
+</main></body></html>

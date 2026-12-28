@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3: Look inside the database</title><link rel="stylesheet" href="../assets/style.css"></head><body><main>
+<p class="lede">Lesson 3 · made for one 20–30 minute session</p>
+<h1>Look inside the database</h1>
+<p>By the end you will have opened the app's real database, found the stored price, and watched it change when you use the app. Then, when a page looks wrong, you can check the stored value yourself instead of guessing.</p>
+
+<h2>Warm up from memory</h2>
+<p>Answer both before you open the check.</p>
+<ol>
+<li>You stop the server and refresh. Then you start it again and visit <code>localhost:5173/banana</code>. Both times you don't get a useful page. What is different?</li>
+<li>A page shows <b>$5999.00</b> instead of $59.99. What would you check first?</li>
+</ol>
+<details><summary>Check</summary>
+<p><b>1.</b> With the server stopped, nobody answers: there is <b>no response</b>. With <code>/banana</code>, the server is running and does answer: “404, no such page”.</p>
+<p><b>2.</b> The <b>stored value</b>. If the database holds 5999, the stored price is right and the display is wrong. If it holds 599900, the display is right and something saved the wrong number. Today you learn how to look.</p></details>
+
+<h2>A database is a set of tables</h2>
+<p>A <b>table</b> looks like a spreadsheet, with named columns and as many rows as needed. SQLBolt, a free beginner course, <a href="https://sqlbolt.com/lesson/introduction">makes the same comparison</a>. This is part of the app's <code>courses</code> table:</p>
+<table>
+<tr><th>id</th><th>title</th><th>instructor_id</th><th>price</th></tr>
+<tr><td>1</td><td>Introduction to TypeScript</td><td>2</td><td>4999</td></tr>
+<tr><td>2</td><td>Building REST APIs with Node.js</td><td>3</td><td>5999</td></tr>
+</table>
+<ul>
+<li>A <b>row</b> is one thing. Here, one course.</li>
+<li>A <b>column</b> is one fact kept about every thing. Here, <code>price</code>, stored in cents.</li>
+<li>The <b>id</b> is a number that belongs to one row only. Titles can change. The id stays the same.</li>
+</ul>
+<p class="note">You don't need the words in that second title. In case you wonder: Node.js runs JavaScript outside a browser, an API (application programming interface) is a way for programs to talk to each other, and REST is a common style of API. Below, I call it “the Node.js course”.</p>
+
+<h2>1. Look at the real table</h2>
+<p>Start the app as in lesson 1 and leave that window open. Then open a <b>second</b> PowerShell window, the app where you type commands, and enter these one at a time:</p>
+<pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
+sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
+<p>You should see two courses, with <b>4999</b> and <b>5999</b> in the price column. That is the stored information itself, with no web page in between.</p>
+<table>
+<tr><td><code>sqlite3</code></td><td>A small program for looking inside a SQLite database. <b>SQLite</b> is the kind of database this app uses. It <a href="https://www.sqlite.org/about.html">keeps everything in one file</a>.</td></tr>
+<tr><td><code>-readonly</code></td><td>Look, but don't touch. <a href="https://www.sqlite.org/cli.html">Changes are refused</a>, so you can't break anything with this command.</td></tr>
+<tr><td><code>-box</code></td><td>Draw the answer as a neat table.</td></tr>
+<tr><td><code>data.db</code></td><td>The file to open: this app's database.</td></tr>
+<tr><td><code>"select … from …"</code></td><td>The question. “Show me these columns, from this table.”</td></tr>
+</table>
+<p>The question is called a <b>query</b>. It is written in <b>SQL</b> (Structured Query Language), the usual language for asking databases things.</p>
+<p class="note">If you see <code>unable to open database</code>, you are probably in the wrong folder: run the <code>cd</code> line again. If you see <code>no such column</code>, check your spelling. For anything else, paste it to me.</p>
+
+<h2>2. Follow a link between tables</h2>
+<p>The table above gives the Node.js course <code>instructor_id</code> <b>3</b>, not a name. That 3 points to a row in another table, <code>users</code>. <b>Who teaches the course?</b> Find out:</p>
+<pre><code>sqlite3 -readonly -box data.db "select id, name, role from users"</code></pre>
+<details><summary>Check</summary><p><b>Marcus Johnson</b>, the row with id 3. His name is stored once, in <code>users</code>. If he changed it, every course pointing to 3 would show the new name.</p></details>
+
+<h2>3. Change a price and watch it arrive</h2>
+<p>The app lets only the course's own instructor, or an administrator, change it. So you need to become that instructor.</p>
+<ol>
+<li>Open <a href="http://localhost:5173/courses">localhost:5173/courses</a>. In the bottom right corner is a box called <b>DevUI</b>, a helper panel for people building the app (UI is short for user interface: what you see and click). If it is folded up, click it.</li>
+<li>Press <b>Switch user</b> and choose <b>Marcus Johnson</b>.</li>
+<li>Open <a href="http://localhost:5173/instructor">localhost:5173/instructor</a> and press <b>Edit Course</b>. Then choose the <b>Settings</b> tab and find <b>Price</b>. Leave the <b>PPP</b> switch below it alone: it means purchasing power parity, a discount for buyers in lower-income countries.</li>
+</ol>
+<p><b>Predict first:</b> if you type <code>75.50</code>, what number will the database hold?</p>
+<ol start="4">
+<li>Replace the price with <code>75.50</code> and press Enter. A message should say “Price updated.”</li>
+<li>Go to your second PowerShell window and ask again. Pressing the up arrow key brings back earlier commands.</li>
+</ol>
+<pre><code>sqlite3 -readonly -box data.db "select id, title, price from courses"</code></pre>
+<details><summary>Check</summary><p><b>7550</b>. The browser sent 75.50. The server multiplied it by 100 and saved whole cents. To show the price, <code>formatPrice</code> from lesson 2 divides by 100 again.</p></details>
+
+<h2>4. What about people who already paid?</h2>
+<p>Another table, <code>purchases</code>, has a row for each past purchase. <b>Predict first:</b> now that the course costs $75.50, did the old purchases change too?</p>
+<pre><code>sqlite3 -readonly -box data.db "select id, course_id, price_paid from purchases"</code></pre>
+<details><summary>Check</summary><p><b>No.</b> Look at the rows where <code>course_id</code> is 2. Purchase 2 still says 5999. The app copies the price at the moment of buying, because what someone paid is history and should not change. (Purchase 6 says 29995, which is exactly five times 5999.)</p></details>
+
+<h2>5. Put it back</h2>
+<p>In the Settings tab, change the price back to <code>59.99</code> and press Enter. Then run the <code>courses</code> query once more. <b>You are done when it says 5999.</b></p>
+
+<h2>Be the detective</h2>
+<p>Each question shows everything you need. Work out the answer in your head, then choose.</p>
+<div class="quiz" id="detective"></div>
+
+<h2>Use it with Claude</h2>
+<p>When a page shows something wrong, a request like this gets you evidence before anyone changes code:</p>
+<pre><code>The price on the courses page looks wrong.
+Before changing anything, show me the stored
+price for that course, using a read-only query.
+Then tell me whether the problem is in
+saving the price or in showing it.</code></pre>
+
+<h2>Say it in your own words</h2>
+<p>Imagine a small tool for your own work that keeps <b>appointments</b>. Tell me in the chat: <b>what would one row be, which three or four columns would you want, and what might point to a row in another table?</b> Use made-up examples, not real people's details. There is no single right answer.</p>
+
+<h2>Keep going</h2>
+<p><b>Best next read:</b> <a href="https://sqlbolt.com/lesson/select_queries_introduction">SQLBolt, lesson 1</a>. It explains <code>select</code> and lets you practise in the browser. The first two exercises are enough.</p>
+<p><b>Keep nearby:</b> <a href="../reference/database-card.html">Database card</a> and <a href="../reference/glossary.html">Glossary and app map</a>. To review, go back to <a href="0002-read-three-lines.html">lesson 2</a>.</p>
+<p class="note">I'm your teacher, so ask me about any word, command or result that stops you.</p>
+</main>
+<script src="../assets/quiz.js"></script>
+<script>
+const saveNow = "1  const priceCents = Math.round(priceDollars * 100);\n2  updateCoursePrice(courseId, priceCents);";
+const saveAi = "1  const priceCents = Math.round(priceDollars);\n2  updateCoursePrice(courseId, priceCents);";
+makeQuiz("detective", [
+ {q:"The page shows $5999.00. You look at the stored row. Where is the mistake?",code:[{label:"What the database holds",text:"id  title                       price\n2   Building REST APIs with...  5999"}],options:["In saving the price","In showing the price","In both of those two"],answer:1,why:"5999 cents is the correct stored value for $59.99. So saving worked, and the display forgot to divide by 100."},
+ {q:"Who teaches course 1?",code:[{label:"Table: courses",text:"id  title                       instructor_id\n1   Introduction to TypeScript  2"},{label:"Table: users",text:"id  name            role\n1   Alex Rivera     admin\n2   Sarah Chen      instructor\n3   Marcus Johnson  instructor"}],options:["Alex Rivera","Marcus Johnson","Sarah Chen"],answer:2,why:"The instructor_id is 2, and row 2 in users is Sarah Chen. The course's own id, 1, is a different number with a different job."},
+ {q:"An AI suggests changing line 1, which runs when a price is saved. An instructor then types 20. What is stored, and what does the page show?",code:[{label:"Now",text:saveNow},{label:"The AI's suggestion (only line 1 is different)",text:saveAi}],options:["Stored 20, shows $0.20","Stored 20, shows $20.00","Stored 2000, shows $20.00"],answer:0,why:"Without “* 100”, 20 is saved as 20 cents. The page then correctly shows 20 cents as $0.20. This time the saving is wrong and the display is fine."},
+ {q:"You want to see only the names and roles of users. Which query do you choose?",code:[{label:"The choices",text:"A  select name, role from courses\nB  select name, role from users\nC  select users from name, role"}],options:["Query A","Query B","Query C"],answer:1,why:"Columns come after select, and the table comes after from. A asks the wrong table, and C has them the wrong way round."}
+]);
+</script></body></html>

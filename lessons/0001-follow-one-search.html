@@ -12,10 +12,10 @@
 <div class="server">Server<small>the running program</small><small>the kitchen</small></div><span>⇄</span>
 <div class="db">Database<small>saved information</small><small>the pantry</small></div>
 </div></figure>
-<p>The client sends a <b>request</b>. The server works out the answer, often by asking the database, and sends back a <b>response</b>. MDN explains <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">clients and servers</a> with a house and a shop.</p>
+<p>The client sends a <b>request</b>. The server works out the answer, often by asking the database, and sends back a <b>response</b>. <b>MDN</b> (Mozilla Developer Network), a free and trusted reference website about how the web works, explains <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">clients and servers</a> with a house and a shop.</p>
 
 <h2>1. Start the server</h2>
-<p>Open PowerShell, and run these one at a time:</p>
+<p>Open <b>PowerShell</b>, a Windows app where you type commands instead of clicking. You can find it in the Start menu. Type these one at a time, pressing Enter after each. The first goes to the course folder, and the second starts the app.</p>
 <pre><code>cd ~\Desktop\GitHub\ai-coding-crash-course
 npm run dev</code></pre>
 <p>You should see a line with <code>http://localhost:5173</code>. If it shows a different number, use that one. Leave this window open: <b>it is your server</b>. <code>localhost</code> means “this computer”, so here the client and server are two programs on the same machine.</p>
@@ -31,14 +31,14 @@ npm run dev</code></pre>
 
 <h2>3. See who did the work</h2>
 <p>These are shortened pieces of the real code. Don't try to understand every symbol. Just find the word that matches the explanation.</p>
-<p><span class="server">Server:</span> the <b>loader</b> in <code>app/routes/courses.tsx</code>, line 26, reads your search and asks for matching courses.</p>
+<p><span class="server">Server:</span> the <b>loader</b> (the piece of code that gathers what a page needs) in <code>app/routes/courses.tsx</code>, line 26, reads your search and asks for matching courses.</p>
 <pre><code>const search = url.searchParams.get("q");
 const courses = buildCourseQuery(search, …);</code></pre>
 <p><span class="server">Server, asking the</span> <span class="db">database:</span> <code>app/services/courseService.ts</code>, line 69, looks for your word in each title or description.</p>
 <pre><code>or(like(courses.title, term), like(courses.description, term))</code></pre>
 <p><span class="client">Client:</span> further down <code>courses.tsx</code>, line 204, each matching course's title is placed on the screen.</p>
 <pre><code>{course.title}</code></pre>
-<p>So one file, <code>courses.tsx</code>, holds both server and client code. React Router <a href="https://reactrouter.com/start/framework/data-loading">removes the loader from the code sent to the browser</a>, so the browser never gets it.</p>
+<p>So one file, <code>courses.tsx</code>, holds both server and client code. <b>React Router</b>, the ready-made toolkit this app uses to connect web addresses to pages, <a href="https://reactrouter.com/start/framework/data-loading">removes the loader from the code sent to the browser</a>, so the browser never gets it.</p>
 <p class="note">A detail for later: on a first visit, the server also prepares a ready-made version of the page. The simple map above still works for deciding where a change belongs.</p>
 
 <h2>4. Prove it</h2>
@@ -52,7 +52,7 @@ const courses = buildCourseQuery(search, …);</code></pre>
 
 <h2>5. Change something</h2>
 <ol>
-<li>Open <code>app\routes\courses.tsx</code> from the course folder in VS Code or Notepad.</li>
+<li>Open <code>app\routes\courses.tsx</code> from the course folder in <b>VS Code</b> (an app for editing code, already on this computer) or Notepad.</li>
 <li>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> and find <code>Find courses to expand your skills</code>.</li>
 <li>Replace only those words with your own sentence. Save.</li>
 <li>Look at the courses page. If it hasn't changed, refresh.</li>
@@ -69,6 +69,7 @@ const courses = buildCourseQuery(search, …);</code></pre>
 <h2>Keep going</h2>
 <p><b>Best next read:</b> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">How the web works</a> on MDN. Read only “Clients and servers” for now.</p>
 <p><b>Keep nearby:</b> <a href="../reference/glossary.html">Glossary and app map</a>.</p>
+<p><b>Next:</b> <a href="0002-read-three-lines.html">Lesson 2: Read three lines of real code</a>.</p>
 <p class="note">I'm your teacher, so ask me about anything unclear, including error messages and single words.</p>
 </main>
 <script src="../assets/quiz.js"></script>

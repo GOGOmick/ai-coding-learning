@@ -20,8 +20,10 @@ figure{margin:1.6em 0}
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center}
 .flow>div{border:1px solid currentColor;border-radius:4px;padding:14px 8px}
 .flow small{display:block;color:var(--soft);font-weight:normal}
-.quiz fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}
+.quiz fieldset{min-width:0;border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}
 .quiz legend{float:left;width:100%;padding:0;margin-bottom:10px}
+.quiz .code-label{clear:both;margin:0 0 4px;font-size:.88rem;color:var(--soft)}
+.quiz pre{margin:0 0 14px}
 .quiz .options{clear:both;display:flex;flex-wrap:wrap;gap:8px}
 .quiz button{font:inherit;font-size:.92rem;color:var(--ink);background:#fff;border:1px solid #aaa498;border-radius:4px;padding:6px 14px;cursor:pointer}
 .quiz button:hover,.quiz button:focus-visible{border-color:var(--ink);outline:1px solid var(--ink)}
